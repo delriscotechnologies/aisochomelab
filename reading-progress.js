@@ -26,4 +26,20 @@
   window.addEventListener('load', requestUpdate);
   document.addEventListener('load', requestUpdate, true);
   update();
+
+  const viewer = document.getElementById('viewer');
+  const stage = document.getElementById('image-view');
+  const close = document.getElementById('close');
+  if (viewer && stage && close) {
+    for (const button of document.querySelectorAll('.image')) {
+      button.addEventListener('click', () => {
+        const img = button.querySelector('img');
+        if (!img) return;
+        stage.replaceChildren(img.cloneNode());
+        viewer.showModal();
+      });
+    }
+    close.addEventListener('click', () => viewer.close());
+    viewer.addEventListener('click', event => { if (event.target === viewer) viewer.close(); });
+  }
 })();
